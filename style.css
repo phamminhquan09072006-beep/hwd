@@ -1,0 +1,185 @@
+/* Thiết lập Font và Màu sắc */
+:root {
+    --primary-color: #FF69B4; /* Hồng lãng mạn */
+    --secondary-color: #E91E63; /* Hồng đậm */
+    --accent-color: #FFD700; /* Vàng kim */
+    --bg-color: #F8F8FF; /* Trắng ngà */
+    --paper-color: #FFFACD; /* Vàng kem */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Quan trọng để quản lý hiệu ứng rơi */
+    position: relative;
+}
+
+/* Khu vực Hiệu ứng */
+.effect-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Hiệu ứng Trái tim/Chim/Hoa */
+.heart-fall, .tulip-fall, .bird-fly {
+    position: absolute;
+    font-size: 25px;
+    animation: fall linear infinite;
+    opacity: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.heart-fall { color: var(--primary-color); }
+.tulip-fall { color: #E60000; /* Đỏ tulip */ font-size: 30px; }
+.bird-fly { font-size: 20px; animation: fly linear infinite; color: #4CAF50; } /* Xanh chim */
+
+/* Keyframes cho hiệu ứng rơi */
+@keyframes fall {
+    0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+    5% { opacity: 0.9; }
+    95% { opacity: 0.9; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* Keyframes cho hiệu ứng bay (từ góc dưới lên) */
+@keyframes fly {
+    0% { transform: translate(-100px, 100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translate(100vw, -100px) rotate(360deg); opacity: 0; }
+}
+
+/* Giai đoạn 1: Bức thư kín */
+.letter-cover {
+    z-index: 10;
+    transition: opacity 1s ease-out;
+}
+
+.envelope {
+    background-color: white;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 3px solid var(--secondary-color);
+    position: relative;
+    max-width: 400px;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--secondary-color);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.tulip-icon {
+    font-size: 80px;
+    margin: 20px 0;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.open-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.open-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+
+/* Giai đoạn 2: Tờ giấy lời chúc */
+.message-paper {
+    position: absolute;
+    width: 80%;
+    max-width: 600px;
+    min-height: 400px;
+    background-color: var(--paper-color);
+    border: 2px dashed var(--secondary-color);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 40px;
+    z-index: 20;
+    transform: scale(0.5); /* Bắt đầu nhỏ */
+    opacity: 0;
+    transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+.message-paper.show {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.paper-content {
+    text-align: center;
+}
+
+.greeting-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3em;
+    color: var(--secondary-color);
+    text-shadow: 1px 1px var(--primary-color);
+    margin-bottom: 10px;
+    animation: sparkle 2s infinite; /* Thêm hiệu ứng lấp lánh nhẹ */
+}
+
+@keyframes sparkle {
+    0%, 100% { color: var(--secondary-color); }
+    50% { color: var(--primary-color); }
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, var(--primary-color), transparent);
+    margin: 20px auto;
+    width: 50%;
+}
+
+.greeting-body {
+    font-size: 1.3em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.greeting-body strong {
+    color: var(--secondary-color);
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-top: 40px;
+}
+
+.hidden {
+    display: none;
+}
